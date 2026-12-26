@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+/* Declare the Urbanist font */
+@font-face {
+  font-family: 'Urbanist';
+  src: url('./assets/fonts/Urbanist[wght].ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Urbanist';
+  src: url('./assets/fonts/Urbanist-Italic[wght].ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Add Tailwind customizations */
+@layer base {
+  :root {
+    --font-urbanist: 'Urbanist';
+  }
+}
+
+@layer utilities {
+  .font-urbanist {
+    font-family: var(--font-urbanist);
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px; /* scrollbar width */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  border-radius: 12px;
+  margin: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #2dafe6;
+  border-radius: 12px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #1a9ed3;
+}
+
+/* Arrow buttons (top & bottom) */
+.custom-scrollbar::-webkit-scrollbar-button:single-button {
+  background-color: transparent;
+  height: 36px;
+  width: 8px;
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Up arrow */
+.custom-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml;charset=UTF-8,<svg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M5.00075 1.71067L1.22106 5.45884C0.940952 5.73626 0.489183 5.73626 0.209077 5.45884C0.0752668 5.32665 0 5.14635 0 4.95829C0 4.77022 0.0752667 4.58992 0.209077 4.45773L4.49401 0.209007C4.77381 -0.069294 5.22619 -0.069294 5.50599 0.209007L9.79092 4.45755C9.92473 4.58992 10 4.77022 10 4.95828C10 5.14634 9.92473 5.32665 9.79092 5.45902C9.51077 5.73626 9.059 5.73626 8.77894 5.45866L5.00075 1.71067Z' fill='%232DAFE6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 14px;
+  width: 8px;
+}
+
+/* Down arrow */
+.custom-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml;charset=UTF-8,<svg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M4.99925 3.95632L8.77894 0.208152C9.05905 -0.0692677 9.51082 -0.0692677 9.79092 0.208152C9.92473 0.340341 10 0.520647 10 0.708707C10 0.896768 9.92473 1.07707 9.79092 1.20926L5.50599 5.45798C5.22619 5.73629 4.77381 5.73629 4.49401 5.45799L0.209076 1.20944C0.0752657 1.07707 0 0.896769 0 0.708708C0 0.520647 0.0752656 0.340342 0.209076 0.207977C0.489226 -0.069267 0.940996 -0.069267 1.22106 0.208329L4.99925 3.95632Z' fill='%232DAFE6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+  height: 14px;
+  width: 8px;
+}
+
+/* Hide Chrome / Edge native password eye icon */
+input::-ms-reveal,
+input::-ms-clear,
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-password-toggle-button {
+  display: none !important;
+}
+
+/* date range picker  */
+/*  Custom Single Date Picker (DayPicker v9) */
+@layer utilities {
+  /* MAIN CALENDAR WRAPPER */
+  .custom-single-calendar .rdp {
+    all: unset !important;
+    width: 300px !important;
+    padding: 8px !important;
+    border-radius: 12px !important;
+  }
+
+  /* MONTH CONTAINER */
+  .custom-single-calendar .rdp-month {
+    padding: 0 !important;
+  }
+
+  /* MONTH TITLE (November 2025) */
+  .custom-single-calendar .rdp-caption {
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    padding-bottom: 6px !important;
+  }
+
+  /* WEEKDAY LABELS (Su Mo Tue...) */
+  .custom-single-calendar .rdp-weekday {
+    font-size: 12px !important;
+    color: #475569 !important; /* slate-600 */
+    font-weight: 500 !important;
+    padding-bottom: 4px !important;
+  }
+
+  /* NAVIGATION ARROWS */
+  .custom-single-calendar .rdp-nav_button {
+    color: #30ccfc !important; /* your theme */
+    all: unset !important;
+  }
+
+  .custom-single-calendar .rdp-nav_button:hover {
+    background-color: #e0f4fa !important; /* light blue hover */
+    color: #1d8ab0 !important; /* darker theme blue */
+    border-radius: 6px !important;
+  }
+
+  /* DAY CELL SIZE */
+  .custom-single-calendar .rdp-day {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 6px !important;
+    margin: 1px !important;
+  }
+
+  /* HOVER EFFECT */
+  .custom-single-calendar .rdp-day:hover:not(.rdp-day_selected) {
+    background-color: #e1f6ff !important;
+    color: #1a9fec !important;
+  }
+
+  /* SELECTED DAY (REMOVE BLUE CIRCLE + APPLY YOUR COLOR) */
+  .custom-single-calendar .rdp-day_selected,
+  .custom-single-calendar .rdp-day_selected:hover {
+    background-color: #27a5cc !important; /* your theme */
+    color: white !important;
+    font-weight: 600 !important;
+    box-shadow: none !important; /* REMOVE BLUE CIRCLE */
+  }
+
+  /* REMOVE BLUE OUTLINE ON FOCUS */
+  .custom-single-calendar .rdp-button:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  /* DISABLED DAYS */
+  .custom-single-calendar .rdp-day_disabled {
+    opacity: 0.35 !important;
+  }
+}

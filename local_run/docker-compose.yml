@@ -1,0 +1,132 @@
+# Local copy of the Hindalco stack. Nothing here uses the shared UAT server (192.168.2.240).
+name: hindalco-local
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: hindalco, POSTGRES_PASSWORD: "${DB_PASSWORD}" }
+    ports: ["127.0.0.1:5434:5432"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck: { test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "hindalco"], interval: 3s, retries: 30 }
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --save 60 1 --loglevel warning
+    ports: ["127.0.0.1:6380:6379"]
+    volumes: [redis-data:/data]
+    restart: unless-stopped
+
+  minio:   # S3-compatible stand-in: the minio/minio image can no longer be pulled
+    image: chrislusf/seaweedfs:latest
+    command: ["server", "-dir=/data", "-ip.bind=0.0.0.0", "-s3", "-s3.port=9000", "-s3.config=/etc/s3.json"]
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: ["minio-data:/data", "./s3.json:/etc/s3.json:ro"]
+    restart: unless-stopped
+
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    ports:
+      - "127.0.0.1:8556:8554"
+      - "127.0.0.1:1937:1935"
+      - "127.0.0.1:8088:8088"
+      - "127.0.0.1:8089:8089"
+      - "127.0.0.1:48189:48189/udp"   # 50000/50001 are reserved by Windows
+      - "127.0.0.1:48190:48190"
+    volumes: ["./mediamtx/mediamtx.yml:/mediamtx.yml:ro"]
+    restart: unless-stopped
+
+  config-watcher:
+    image: python:3.11-slim
+    working_dir: /app
+    command: sh -c "pip install --no-cache-dir ruamel.yaml && python -u config_watcher.py"
+    volumes:
+      - ../sam_uat/config_watcher.py:/app/config_watcher.py:ro
+      - ../sam_uat/custom.config:/app/custom.config:ro
+      - ./mediamtx:/app/mediamtx
+    restart: unless-stopped
+
+  ai-engine:
+    image: hindalco-local-ai
+    build: { context: ../sam_uat, dockerfile: ../local_run/ai.Dockerfile }
+    env_file: [sam.env]
+    environment: { PYTHONUNBUFFERED: "1", FRAME_STEP: "cam3:3" }
+    volumes:
+      - ai-logs:/app/logs
+      - ./sam.env:/app/.env:ro
+      - ./graph_notifier.py:/app/graph_notifier.py:ro
+      - ../sam_uat/datapull:/app/datapull
+      - ../sam_uat/models:/app/models              # new model files only need a restart
+      - ../sam_uat/defect_scripts:/app/defect_scripts
+    ports: ["127.0.0.1:9005:9000"]
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_started }, minio: { condition: service_started } }
+    restart: unless-stopped
+
+  anode-engine:
+    image: hindalco-local-ai
+    working_dir: /app/anode_module
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "9000"]
+    env_file: [sam.env]
+    environment: { PYTHONUNBUFFERED: "1" }
+    volumes:
+      - ./sam.env:/app/.env:ro
+      # same model; the copy in anode_module/models is cut off
+      - ../sam_uat/defect_scripts/besttttttt_5feb_anode.pt:/app/anode_module/models/besttttttt_5feb_anode.pt:ro
+      - ../sam_uat/models/ocr:/app/models/ocr
+    ports: ["127.0.0.1:9006:9000"]
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: unless-stopped
+
+  rover-transfer:
+    image: hindalco-local-rover-transfer
+    build: ../sam_uat/Rover_Data_Transfer
+    environment: { HOME: /tmp, TZ: Asia/Kolkata, ROVER_LOCAL_DIR: /data/datapull }
+    volumes:
+      - ../sam_uat/Rover_Data_Transfer/transfer.py:/app/transfer.py:ro
+      - ./transfer.env:/app/.env:ro
+      - ../sam_uat/datapull:/data/datapull
+    ports: ["127.0.0.1:8501:8501"]
+    restart: unless-stopped
+
+  webrtc-viewer:
+    image: hindalco-local-viewer
+    build: { context: ../sam_uat, dockerfile: Dockerfile.viewer }
+    ports: ["127.0.0.1:8005:8000"]
+    restart: unless-stopped
+
+  backend:
+    image: hindalco-local-backend
+    build: { context: ../Backend, dockerfile: ../local_run/backend.Dockerfile }
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: "${DB_PASSWORD}"
+      DB_NAME: hindalco
+      JWT_SECRET: "${JWT_SECRET}"
+      FRONTEND_URL: http://localhost:3010
+      SAM_CONTROL_BASE: http://ai-engine:9000
+      ANODE_CONTROL_BASE: http://anode-engine:9000
+      SMTP_HOST: smtp.invalid        # email off locally
+      SMTP_USER: disabled
+      SMTP_PASSWORD: disabled
+      SMTP_FROM: disabled@localhost
+    volumes: ["./fta-custom.config:/app/modules/fta/custom.config:ro"]
+    ports: ["127.0.0.1:8001:8001"]
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: unless-stopped
+
+  frontend:
+    image: hindalco-local-frontend
+    build: { context: ../Fronted_code, dockerfile: ../local_run/frontend.Dockerfile }
+    ports: ["127.0.0.1:3010:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:
+  ai-logs:

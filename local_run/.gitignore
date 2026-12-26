@@ -1,0 +1,6 @@
+.env
+sam.env
+transfer.env
+db/03-seed.sql
+mediamtx/
+s3.json

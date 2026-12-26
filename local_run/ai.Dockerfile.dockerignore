@@ -1,0 +1,8 @@
+datapull/
+logs/
+.git
+.env*
+gcp-vm-key
+*.exe
+dump.rdb
+**/__pycache__
