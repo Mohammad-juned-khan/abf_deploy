@@ -1,0 +1,7 @@
+[{
+    "name": "cokestick",
+    "model_path": "models/fluewall/cokestick.pt",
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "class_names": ["coke_stick"]
+  }]

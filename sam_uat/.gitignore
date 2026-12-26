@@ -1,0 +1,6 @@
+.env
+.env
+.env.prod
+datapull/
+.env.bak_minio
+anode_module/logs/

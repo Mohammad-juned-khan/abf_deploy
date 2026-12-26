@@ -6,4 +6,25 @@ __pycache__/
 *.bak
 *.dump
 /hindalco_*.sql
-/sam_uat/
+# /sam_uat/
+
+# sam_uat: private key, backups, runtime data, large models
+/sam_uat/gcp-vm-key
+*.bak_*
+*.log
+*.log.*
+*.rdb
+/sam_uat/logs/
+/sam_uat/datapull/
+/sam_uat/models/
+# sam_uat: files with hardcoded passwords (remove a line once its file is clean)
+/sam_uat/custom.config
+/sam_uat/docker-compose.yml
+/sam_uat/consumer.py
+/sam_uat/mediamtx/mediamtx.yml
+/sam_uat/models_old/mediamtx.yml
+/sam_uat/defect_scripts/final_validation.py
+/sam_uat/defect_scripts/singleanodeocr.py
+/sam_uat/defect_scripts_old/final_validation.py
+/sam_uat/defect_scripts_old/singleanodeocr.py
+/sam_uat/mediamtx_v1.15.4_windows_amd64/mediamtx.yml

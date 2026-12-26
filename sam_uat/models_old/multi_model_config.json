@@ -1,0 +1,10 @@
+
+{
+            "RedEye":         {"path": "models/redeye_redhot_model.pt",       "conf": 0.70},
+            "AnodePacket":    {"path": "models/anode.pt",  "conf": 0.75},
+            "CokeStick":      {"path": "models/coke.pt",    "conf": 0.75},
+            "CorbelPlate":    {"path": "models/corbel.pt", "conf": 0.80},
+            "People":         {"path": "models/yolov8n.pt",       "conf": 0.25}
+
+            
+}

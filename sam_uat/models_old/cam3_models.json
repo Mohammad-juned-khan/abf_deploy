@@ -1,0 +1,35 @@
+{
+  "RedEye": {
+    "path": "models/redeye_model.pt",
+    "conf": 0.85
+  },
+  "CorbelPlate": {
+    "path": "models/corbel_plate_model.pt",
+    "conf": 0.9
+  },
+  "Headwall": {
+    "pipeline": "headwall_alignment",
+    "det_path": "models/headwall/headwall_detect_model.pt",
+    "det_conf": 0.4,
+    "path": "models/headwall/headwall_alignment_seg_model.pt",
+    "conf": 0.5,
+    "pad_ratio": 0.15,
+    "min_bad_blocks": 1,
+    "gate_conf": 0.25,
+    "require_both_headwalls": true,
+    "gate_top_zone": 0.35,
+    "gate_bottom_zone": 0.65
+  },
+  "Fluewall": {
+    "pipeline": "fluewall_bend",
+    "path": "models/fluewall/fluewall_bend_seg_model.pt",
+    "conf": 0.15,
+    "iou": 0.6,
+    "pixels_per_mm": 6,
+    "straight_mm": 15.0,
+    "bent_mm": 30.0,
+    "pit_buffer_px": 20,
+    "ransac_residual_px": 10.0,
+    "min_pits": 3
+  }
+}

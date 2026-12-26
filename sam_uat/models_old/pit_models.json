@@ -1,0 +1,46 @@
+
+
+[
+  {
+    "name": "verticalcrack",
+    "model_path": "models/pit/verticalcrack.pt",
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "class_names": ["crack"]
+  },
+  {
+    "name": "cokestick",
+    "model_path": "models/pit/cokestick.pt",
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "class_names": ["coke_stick"]
+  }, 
+  {
+    "name": "bulge",
+    "model_path": "models/pit/bulge_model.pt",
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "class_names": ["bulge"]
+  },
+  {
+    "name": "combined_defects",
+    "model_path": "models/pit/combined_fluewall_model.pt",
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "class_names": ["Steplike_Opening", "Degassing_Gap", "Crack_in_brick"]
+  },
+  {
+    "name": "interlocking_brick",
+    "model_path": "models/pit/interlocking_disturbed_model.pt",
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "class_names": ["interlocking_disturbed" ]
+  },
+  {
+    "name": "Brick_defect",
+    "model_path": "models/pit/brick_damage_model.pt",
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "class_names": ["brick_missing", "Crack_in_brick", "brick_damaged"]
+  }
+]

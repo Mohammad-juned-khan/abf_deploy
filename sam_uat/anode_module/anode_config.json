@@ -1,0 +1,26 @@
+{
+  "model": "models/besttttttt_5feb_anode.pt",
+  "zones": {
+    "zone1": {"label": "Zone 1", "rtsp_url": "rtsp://mediamtx:8554/cam1", "pipelines": ["single"], "roi": null},
+    "zone2": {"label": "Zone 2", "rtsp_url": "rtsp://mediamtx:8554/cam2", "pipelines": ["packet"], "roi": null}
+  },
+  "single": {
+    "yolo_conf": 0.25,
+    "frame_buffer": 5,
+    "min_valid_frames": 3,
+    "ocr_confidence": 0.5,
+    "anode_gap_sec": 2.5,
+    "duplicate_sec": 60
+  },
+  "packet": {
+    "track_conf": 0.8,
+    "track_iou": 0.5,
+    "detect_conf": 0.35,
+    "stability_frames": 8,
+    "movement_tolerance_px": 8,
+    "expected_anodes": 7,
+    "number_match_px": 110,
+    "duplicate_sec": 120
+  },
+  "validation": {"reference_window_min": 60}
+}

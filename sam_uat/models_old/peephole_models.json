@@ -1,0 +1,30 @@
+[
+  {
+    "name": "topblock_melt",
+    "model_path": "models/peephole/topblock_melt_model.pt",
+    "confidence_threshold": 0.5,
+    "iou_threshold": 0.45,
+    "class_names": ["topblock_melt"]
+  },
+  {
+    "name": "Pinching_Tiebrick_wall",
+    "model_path": "models/peephole/pinching_of_wall_model.pt",
+    "confidence_threshold": 0.5,
+    "iou_threshold": 0.45,
+    "class_names": ["pinching"]
+  },
+  {
+    "name": "Tiebrick_crack",
+    "model_path": "models/peephole/tiebrick_crack_model.pt", 
+    "confidence_threshold": 0.5,
+    "iou_threshold": 0.45,
+    "class_names": ["tie_brick", "crack_in_tiebrick"]
+  },
+  {
+    "name": "Peephole_ring_missing",
+    "model_path": "models/peephole/peephole_ring_model.pt",
+    "confidence_threshold": 0.5,
+    "iou_threshold": 0.45,
+    "class_names": ["ring_present", "ring_missing"]
+  }
+]

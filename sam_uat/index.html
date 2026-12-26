@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAM AI Defect Detection - Control Panel</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #00ff88;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #00ccff;
+            font-size: 1.8em;
+            margin-top: 40px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: #1e1e1e;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+        .status {
+            font-size: 1.4em;
+            margin: 30px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #2d2d2d;
+        }
+        .running {
+            color: #00ff88;
+            font-weight: bold;
+        }
+        .paused {
+            color: #ff6666;
+            font-weight: bold;
+        }
+        .buttons {
+            margin: 40px 0;
+        }
+        button {
+            font-size: 1.4em;
+            padding: 15px 40px;
+            margin: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 220px;
+        }
+        #startBtn {
+            background-color: #00aa55;
+            color: white;
+        }
+        #startBtn:hover {
+            background-color: #008840;
+            transform: scale(1.05);
+        }
+        #pauseBtn {
+            background-color: #cc4444;
+            color: white;
+        }
+        #pauseBtn:hover {
+            background-color: #aa3333;
+            transform: scale(1.05);
+        }
+        #statusBtn {
+            background-color: #3366cc;
+            color: white;
+        }
+        #statusBtn:hover {
+            background-color: #2255aa;
+            transform: scale(1.05);
+        }
+        .viewer-link {
+            margin-top: 50px;
+            font-size: 1.6em;
+        }
+        .viewer-link a {
+            color: #00ccff;
+            text-decoration: none;
+            border-bottom: 2px solid #00ccff;
+        }
+        .viewer-link a:hover {
+            color: #00ffcc;
+        }
+        footer {
+            margin-top: 80px;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SAM AI Defect Detection System</h1>
+        <p>Factory-Grade Real-Time Vision Platform</p>
+
+        <h2>AI Detection Control</h2>
+        <div class="status" id="statusDisplay">
+            Status: <span id="statusText" class="paused">Unknown</span>
+        </div>
+
+        <div class="buttons">
+            <button id="startBtn" onclick="startDetection()">Start AI Detection</button>
+            <button id="pauseBtn" onclick="pauseDetection()">Pause AI Detection</button>
+            <button id="statusBtn" onclick="checkStatus()">Refresh Status</button>
+        </div>
+
+        <div class="viewer-link">
+            <p>Live Camera View (Always Available):</p>
+            <a href="http://192.168.2.113:8000" target="_blank">
+                Open WebRTC Grid Viewer →
+            </a>
+        </div>
+
+        <footer>
+            SAM AI System v1.0 | Detection runs on demand | MediaMTX & Viewer always active
+        </footer>
+    </div>
+
+    <script>
+        const API_URL = "http://192.168.2.113:9000";  // Change if your control API port is different
+
+        function updateStatus(running) {
+            const statusText = document.getElementById('statusText');
+            if (running) {
+                statusText.textContent = "RUNNING";
+                statusText.className = "running";
+            } else {
+                statusText.textContent = "PAUSED";
+                statusText.className = "paused";
+            }
+        }
+
+        function startDetection() {
+            fetch(API_URL + "/start-detection", { method: "POST" })
+                .then(res => res.json())
+                .then(data => {
+                    alert("AI Detection: " + data.status);
+                    updateStatus(true);
+                })
+                .catch(err => alert("Error starting detection: " + err));
+        }
+
+        function pauseDetection() {
+            fetch(API_URL + "/pause-detection", { method: "POST" })
+                .then(res => res.json())
+                .then(data => {
+                    alert("AI Detection: " + data.status);
+                    updateStatus(false);
+                })
+                .catch(err => alert("Error pausing detection: " + err));
+        }
+
+        function checkStatus() {
+            fetch(API_URL + "/status")
+                .then(res => res.json())
+                .then(data => {
+                    updateStatus(data.detection_running);
+                    alert("Current Status: " + (data.detection_running ? "RUNNING" : "PAUSED"));
+                })
+                .catch(err => alert("Error checking status: " + err));
+        }
+
+        // Auto-refresh status on page load
+        window.onload = checkStatus;
+    </script>
+</body>
+</html>
